@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نصب برنامه - ابزار نصب هوشمند</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='app_installer.css') }}">
+</head>
+
+<body>
+    <div class="decoration dec-1"></div>
+    <div class="decoration dec-2"></div>
+
+    <form action="/app_installer" method="post">
+        <div class="container">
+            <div class="header">
+                <h1><i class="fas fa-download"></i> نصب برنامه هوشمند</h1>
+                <p>نام برنامه مورد نظر خود را وارد کرده و تنظیمات نصب را انتخاب نمایید. سیستم به‌طور خودکار بهترین نسخه
+                    سازگار را پیدا می‌کند.</p>
+            </div>
+
+            <div class="input-group">
+                <div class="app-input-container">
+                    <i class="fas fa-search"></i>
+                    <input name="app" type="text" id="appInput"
+                        placeholder="نام برنامه (مثال: فتوشاپ، اتوکد، پایتون)..." aria-label="نام برنامه برای نصب"
+                        autocomplete="off" required>
+                </div>
+
+                <div class="checkbox-group">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="os_install" id="osInstall">
+                        <span>استفاده از تنظیمات بهینه سیستم من</span>
+                    </label>
+
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="about" id="aboutCheckbox">
+                        <span>ورودی حاوی توضیحات است</span>
+                    </label>
+                </div>
+
+                <button type="submit" aria-label="ارسال درخواست نصب">
+                    <i class="fas fa-paper-plane"></i> ارسال درخواست دانلود و نصب
+                </button>
+            </div>
+
+            <div class="message-container">
+                <div class="message" id="statusMessage">آماده دریافت درخواست... لطفا نام برنامه را وارد کنید</div>
+                <div class="message-error" id="errorMessage">{{error_translate}}</div>
+            </div>
+
+
+        </div>
+    </form>
+
+    <script>
+        // بهبود UX با فوکوس خودکار روی فیلد ورودی
+        document.addEventListener('DOMContentLoaded', () => {
+            const appInput = document.getElementById('appInput');
+            if (appInput) {
+                appInput.focus();
+            }
+
+            // نمایش وضعیت داینامیک
+            const statusMessage = document.getElementById('statusMessage');
+            if (statusMessage) {
+                setTimeout(() => {
+                    statusMessage.textContent = 'سیستم آماده پردازش درخواست شماست...';
+                }, 3000);
+            }
+        });
+
+        // اعتبارسنجی فرم
+        const form = document.querySelector('form');
+        if (form) {
+            form.addEventListener('submit', (e) => {
+                const appInput = document.getElementById('appInput');
+                if (!appInput.value.trim()) {
+                    e.preventDefault();
+                    document.getElementById('errorMessage').textContent = 'لطفاً نام برنامه را وارد کنید';
+                    appInput.focus();
+                }
+            });
+        }
+
+        // انیمیشن‌های تعاملی
+        document.querySelectorAll('.checkbox-container, button').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                el.style.transform = 'translateY(-4px)';
+                el.style.transition = 'transform 0.3s ease, box-shadow 0.3s ease';
+            });
+
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+
+</html>

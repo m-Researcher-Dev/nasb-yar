@@ -1,0 +1,30 @@
+# Core
+Flask
+requests
+beautifulsoup4
+Unidecode
+
+# Browser Automation
+selenium
+webdriver-manager
+
+# Desktop Automation
+PyAutoGUI
+pywinauto
+
+# System Management
+psutil
+pywin32
+pefile
+py-cpuinfo
+
+# Compression
+py7zr
+rarfile
+
+# AI & Translation
+openai
+translate
+
+# Utilities
+ddgs

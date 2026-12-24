@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نصب همزمان چند برنامه (حداکثر 10 برنامه)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a, #0d1b2a);
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(0, 100, 148, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(0, 200, 150, 0.15) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            background: rgba(25, 25, 35, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6),
+                0 0 0 1px rgba(80, 80, 100, 0.3),
+                inset 0 0 25px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 680px;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            position: relative;
+            overflow: visible;
+            border: 1px solid rgba(100, 100, 120, 0.2);
+        }
+
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #00d9ff, #00ffaa);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            background: linear-gradient(to right, #00d9ff, #00ffaa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 8px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            padding: 5px 0;
+        }
+
+        .header p {
+            color: #a0a0b0;
+            font-size: 16px;
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .app-input-container {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .app-input-container i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #00ffc8;
+            font-size: 20px;
+            z-index: 2;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            height: 55px;
+            border-radius: 15px;
+            border: 1px solid #33334a;
+            background: rgba(30, 30, 45, 0.8);
+            color: #f0f0f0;
+            padding: 8px 20px 8px 55px;
+            font-size: 17px;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #00ffc8;
+            box-shadow: 0 0 0 3px rgba(0, 255, 200, 0.25),
+                inset 0 3px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        input[type="text"]::placeholder {
+            color: #707090;
+            font-size: 15px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 18px;
+            background: rgba(35, 35, 50, 0.6);
+            border-radius: 15px;
+            border: 1px solid #33334a;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-container:hover {
+            background: rgba(40, 40, 55, 0.8);
+            border-color: #00ffc8;
+            transform: translateY(-2px);
+        }
+
+        .checkbox-container input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border: 2px solid #555;
+            border-radius: 7px;
+            background: rgba(30, 30, 40, 0.9);
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .checkbox-container input[type="checkbox"]:checked {
+            background: #00ffc8;
+            border-color: #00ffc8;
+        }
+
+        .checkbox-container input[type="checkbox"]:checked::after {
+            content: "✓";
+            position: absolute;
+            color: #000;
+            font-size: 16px;
+            font-weight: bold;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .checkbox-container span {
+            font-size: 16px;
+            color: #d0d0e0;
+            font-weight: 500;
+        }
+
+        button {
+            background: linear-gradient(135deg, #00d9ff, #00ffaa);
+            color: #001a14;
+            padding: 16px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            box-shadow: 0 6px 20px rgba(0, 255, 200, 0.4);
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+        }
+
+        button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 255, 200, 0.5);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 15px rgba(0, 255, 200, 0.3);
+        }
+
+        .message-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .message {
+            color: #00ff9d;
+            font-weight: 600;
+            text-align: center;
+            min-height: 28px;
+            padding: 12px;
+            background: rgba(0, 255, 157, 0.12);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 157, 0.25);
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .message-error {
+            color: #ff5555;
+            font-weight: 600;
+            text-align: center;
+            min-height: 28px;
+            padding: 12px;
+            background: rgba(255, 85, 85, 0.12);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 85, 85, 0.25);
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .decoration {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.2;
+            z-index: -2;
+            animation: float 12s infinite ease-in-out;
+        }
+
+        .dec-1 {
+            background: #00d9ff;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .dec-2 {
+            background: #00ffaa;
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            25% {
+                transform: translate(20px, 20px);
+            }
+
+            50% {
+                transform: translate(-15px, 15px);
+            }
+
+            75% {
+                transform: translate(10px, -10px);
+            }
+        }
+
+        .app-list {
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .app-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .app-list::-webkit-scrollbar-track {
+            background: rgba(30, 30, 40, 0.5);
+            border-radius: 4px;
+        }
+
+        .app-list::-webkit-scrollbar-thumb {
+            background: #00ffc8;
+            border-radius: 4px;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .input-number-container {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 20px;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-number {
+            background: rgba(0, 255, 200, 0.2);
+            color: #00ffc8;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .delete-btn {
+            background: rgba(220, 20, 60, 0.7);
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 25px;
+            width: 25px;
+        }
+
+        .delete-btn:hover {
+            background: rgba(255, 50, 90, 0.9);
+            transform: scale(1.1);
+        }
+
+        .delete-btn i {
+            font-size: 14px;
+        }
+
+        .input-wrapper input {
+            padding-left: 70px;
+        }
+
+        .add-app-btn {
+            background: rgba(0, 200, 150, 0.3);
+            border: 1px dashed #00ffc8;
+            color: #00ffc8;
+            padding: 14px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .add-app-btn:hover {
+            background: rgba(0, 200, 150, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .add-app-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: rgba(100, 100, 100, 0.3);
+            border: 1px dashed #707090;
+            color: #707090;
+        }
+
+        .add-app-btn.disabled:hover {
+            transform: none;
+            background: rgba(100, 100, 100, 0.3);
+        }
+
+        .counter-display {
+            text-align: center;
+            color: #a0a0b0;
+            font-size: 14px;
+            margin-top: -15px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+                max-width: 95%;
+            }
+
+            input[type="text"] {
+                height: 50px;
+                font-size: 16px;
+            }
+
+            .input-number-container {
+                left: 15px;
+            }
+
+            .input-number {
+                width: 22px;
+                height: 22px;
+                font-size: 12px;
+            }
+
+            .delete-btn {
+                height: 22px;
+                width: 22px;
+            }
+
+            .input-wrapper input {
+                padding-left: 65px;
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #707090;
+            font-size: 14px;
+        }
+
+        footer a {
+            color: #00ffc8;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="decoration dec-1"></div>
+    <div class="decoration dec-2"></div>
+
+    <form action="/apps_installer" method="post">
+        <div class="container">
+            <div class="header">
+                <h1><i class="fas fa-layer-group"></i> نصب همزمان چند برنامه</h1>
+                <p>برنامه‌های مورد نظر خود را وارد کرده و تنظیمات نصب را انتخاب نمایید. سیستم به‌طور خودکار بهترین
+                    نسخه‌های سازگار را پیدا می‌کند.</p>
+                <p class="counter-display">حداکثر ۱۰ برنامه می‌توانید اضافه کنید</p>
+            </div>
+
+            <div class="input-group">
+                <div class="app-list" id="appList">
+                    <div class="input-wrapper">
+                        <div class="input-number-container">
+                            <span class="input-number">1</span>
+                        </div>
+                        <div class="app-input-container">
+                            <i class="fas fa-window-maximize"></i>
+                            <input name="app[]" type="text" placeholder="نام برنامه (مثال: فتوشاپ، اتوکد، پایتون)..."
+                                aria-label="نام برنامه برای نصب" autocomplete="off" required>
+                        </div>
+                    </div>
+
+                    <div class="input-wrapper">
+                        <div class="input-number-container">
+                            <span class="input-number">2</span>
+                        </div>
+                        <div class="app-input-container">
+                            <i class="fas fa-window-maximize"></i>
+                            <input name="app[]" type="text" placeholder="نام برنامه دیگر..."
+                                aria-label="نام برنامه برای نصب" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="add-app-btn" id="addAppBtn">
+                    <i class="fas fa-plus-circle"></i> افزودن برنامه جدید
+                </div>
+
+                <div class="checkbox-group">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="os_install" id="osInstall">
+                        <span>استفاده از تنظیمات بهینه سیستم من</span>
+                    </label>
+
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="about" id="aboutCheckbox">
+                        <span>ورودی حاوی توضیحات است</span>
+                    </label>
+                </div>
+
+                <button type="submit" aria-label="ارسال درخواست نصب">
+                    <i class="fas fa-paper-plane"></i> دانلود و نصب برنامه‌های انتخاب شده
+                </button>
+            </div>
+
+            <div class="message-container">
+                <div class="message" id="statusMessage">سیستم آماده دریافت درخواست شماست. لطفا برنامه‌ها را وارد کنید
+                </div>
+                <div class="message-error" id="errorMessage"></div>
+            </div>
+
+
+        </div>
+    </form>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const appList = document.getElementById('appList');
+            const addAppBtn = document.getElementById('addAppBtn');
+            const form = document.querySelector('form');
+            const statusMessage = document.getElementById('statusMessage');
+            const errorMessage = document.getElementById('errorMessage');
+
+            // فوکوس روی اولین فیلد
+            const firstInput = document.querySelector('input[name="app[]"]');
+            if (firstInput) {
+                firstInput.focus();
+            }
+
+            // شمارنده برنامه‌ها (با 2 برنامه پیش‌فرض)
+            let appCounter = 2;
+
+            // افزودن برنامه جدید
+            addAppBtn.addEventListener('click', () => {
+                // بررسی محدودیت 10 برنامه
+                if (appCounter >= 10) {
+                    errorMessage.textContent = 'حداکثر ۱۰ برنامه می‌توانید اضافه کنید';
+                    return;
+                }
+
+                appCounter++;
+                const wrapper = document.createElement('div');
+                wrapper.className = 'input-wrapper';
+
+                const numberContainer = document.createElement('div');
+                numberContainer.className = 'input-number-container';
+
+                const number = document.createElement('span');
+                number.className = 'input-number';
+                number.textContent = appCounter;
+
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'delete-btn';
+                deleteBtn.title = 'حذف این برنامه';
+                deleteBtn.innerHTML = '<i class="fas fa-times"></i>';
+
+                numberContainer.appendChild(number);
+                numberContainer.appendChild(deleteBtn);
+
+                const appContainer = document.createElement('div');
+                appContainer.className = 'app-input-container';
+
+                const icon = document.createElement('i');
+                icon.className = 'fas fa-window-maximize';
+
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.name = 'app[]';
+                input.placeholder = 'نام برنامه دیگر...';
+                input.setAttribute('aria-label', 'نام برنامه برای نصب');
+                input.autocomplete = 'off';
+
+                appContainer.appendChild(icon);
+                appContainer.appendChild(input);
+
+                wrapper.appendChild(numberContainer);
+                wrapper.appendChild(appContainer);
+
+                // حذف برنامه
+                deleteBtn.addEventListener('click', () => {
+                    wrapper.remove();
+                    updateAppNumbers();
+                    appCounter--;
+                    errorMessage.textContent = '';
+
+                    // فعال کردن دکمه افزودن اگر زیر 10 برنامه داریم
+                    if (appCounter < 10) {
+                        addAppBtn.classList.remove('disabled');
+                    }
+                });
+
+                appList.appendChild(wrapper);
+                updateAppNumbers();
+
+                // اسکرول به پایین
+                appList.scrollTop = appList.scrollHeight;
+
+                // فوکوس روی فیلد جدید
+                input.focus();
+
+                // غیرفعال کردن دکمه افزودن اگر به 10 برنامه رسیده‌ایم
+                if (appCounter >= 10) {
+                    addAppBtn.classList.add('disabled');
+                }
+            });
+
+            // به‌روزرسانی شماره‌ها
+            function updateAppNumbers() {
+                const numbers = document.querySelectorAll('.input-number');
+                numbers.forEach((number, index) => {
+                    number.textContent = index + 1;
+                });
+            }
+
+            // اعتبارسنجی فرم
+            form.addEventListener('submit', (e) => {
+                const appInputs = document.querySelectorAll('input[name="app[]"]');
+                let hasValue = false;
+
+                appInputs.forEach(input => {
+                    if (input.value.trim()) {
+                        hasValue = true;
+                    }
+                });
+
+                if (!hasValue) {
+                    e.preventDefault();
+                    errorMessage.textContent = 'لطفاً حداقل یک برنامه را وارد کنید';
+                    return;
+                }
+
+                // شبیه‌سازی ارسال درخواست
+                errorMessage.textContent = '';
+                statusMessage.textContent = 'در حال پردازش درخواست و یافتن بهترین نسخه‌ها...';
+            });
+
+            // انیمیشن‌های تعاملی
+            document.querySelectorAll('.checkbox-container, button, .add-app-btn').forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    if (!el.classList.contains('disabled')) {
+                        el.style.transform = 'translateY(-4px)';
+                    }
+                });
+
+                el.addEventListener('mouseleave', () => {
+                    el.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

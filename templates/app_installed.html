@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نصب برنامه‌ها</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --accent-light: #00ffaa;
+            --dark: #1a1a2e;
+            --darker: #16213e;
+            --light: #f8f9fa;
+            --text: #e2e2e2;
+            --text-secondary: #b8b8b8;
+            --success: #00ff9d;
+            --error: #ff5555;
+            --card-bg: rgba(35, 35, 50, 0.6);
+            --border-radius: 16px;
+            --transition: all 0.4s ease;
+            --box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(80, 80, 100, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazir', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a, #0d1b2a);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(0, 100, 148, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(0, 200, 150, 0.15) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .decoration {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.2;
+            z-index: -1;
+            animation: float 12s infinite ease-in-out;
+        }
+
+        .dec-1 {
+            background: var(--accent);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .dec-2 {
+            background: var(--accent-light);
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            25% {
+                transform: translate(20px, 20px);
+            }
+
+            50% {
+                transform: translate(-15px, 15px);
+            }
+
+            75% {
+                transform: translate(10px, -10px);
+            }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, var(--accent), var(--accent-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .search-container {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 16px 25px;
+            padding-right: 60px;
+            background: rgba(40, 40, 60, 0.7);
+            border: 2px solid rgba(100, 100, 120, 0.3);
+            border-radius: var(--border-radius);
+            color: var(--text);
+            font-size: 16px;
+            outline: none;
+            transition: var(--transition);
+            backdrop-filter: blur(12px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-light);
+            box-shadow: 0 0 0 3px rgba(76, 201, 240, 0.3);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+        }
+
+        .search-hint {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .stats {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 18px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: var(--box-shadow);
+            border: 1px solid rgba(100, 100, 120, 0.3);
+            backdrop-filter: blur(12px);
+        }
+
+        .program-list {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            border: 1px solid rgba(100, 100, 120, 0.3);
+            backdrop-filter: blur(12px);
+        }
+
+        .program-item {
+            padding: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .program-item:hover {
+            background-color: rgba(67, 97, 238, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .program-item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+
+        .program-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .program-item:last-child {
+            border-bottom: none;
+        }
+
+        .program-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .program-number {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: var(--dark);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-left: 15px;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(0, 255, 200, 0.3);
+        }
+
+        .program-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .program-item:hover .program-name {
+            color: var(--accent-light);
+        }
+
+        .program-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(100, 100, 120, 0.2);
+            transition: var(--transition);
+        }
+
+        .program-item:hover .detail-item {
+            background: rgba(0, 0, 0, 0.4);
+            border-color: var(--accent);
+        }
+
+        .detail-label {
+            color: var(--accent-light);
+            margin-left: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .detail-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .uninstall-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        .uninstall-command {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 3px solid var(--accent-light);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            color: #ff9966;
+            margin-top: 15px;
+            overflow-x: auto;
+            position: relative;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .program-item:hover .uninstall-command {
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+            direction: ltr;
+            gap: 15px;
+        }
+
+        .info-btn {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 12px 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .info-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: var(--dark);
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 12px 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0, 255, 200, 0.3);
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 255, 200, 0.4);
+        }
+
+        .ai-response {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: var(--border-radius);
+            border-left: 3px solid var(--accent-light);
+            color: var(--text);
+            white-space: pre-wrap;
+            box-shadow: var(--box-shadow);
+            line-height: 1.8;
+            transition: var(--transition);
+        }
+
+        .program-item:hover .ai-response {
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            color: var(--text-secondary);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        footer i {
+            color: var(--error);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .program-details {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .button-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .info-btn,
+            .copy-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="decoration dec-1"></div>
+    <div class="decoration dec-2"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-boxes"></i> برنامه‌های نصب شده</h1>
+        </div>
+
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="جستجوی نام برنامه یا شماره..." id="searchInput"
+                value="{{ search_term if search_term else '' }}">
+            <i class="fas fa-search search-icon"></i>
+            <div class="search-hint">می‌توانید با شماره برنامه هم جستجو کنید (مثال: 5)</div>
+        </div>
+
+        <div class="stats">
+            تعداد برنامه‌های نصب‌شده: {{ len_programs }}
+        </div>
+
+        <div class="program-list">
+            {% for program in programs %}
+            <div class="program-item" data-index="{{ loop.index }}">
+                <div class="program-header">
+                    <div class="program-number">{{ loop.index }}</div>
+                    <div class="program-name">{{ program.name }}</div>
+                </div>
+
+                <div class="program-details">
+                    <div class="detail-item">
+                        <span class="detail-label">نسخه:</span>
+                        <span class="detail-value">{{ program.version }}</span>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">ناشر:</span>
+                        <span class="detail-value">{{ program.publisher }}</span>
+                    </div>
+                </div>
+
+                <div class="uninstall-section">
+                    <div class="uninstall-command">
+                        <div class="button-container">
+                            <form action="/app_installed" method="POST" class="action-form">
+                                <input type="hidden" name="uninstall" value="{{ program.uninstall_command }}">
+                                <button type="submit" class="copy-btn">
+                                    <i class="fas fa-trash-alt"></i> حذف برنامه
+                                </button>
+                            </form>
+                            <form action="/app_installed" method="POST" class="action-form">
+                                <input type="hidden" name="program_name" value="{{ program.name }}">
+                                <button type="submit" class="info-btn">
+                                    <i class="fas fa-question-circle"></i> کار این برنامه چیه؟
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    {% if ai_response and program_name == program.name %}
+                    <div class="ai-response">
+                        {{ ai_response }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+
+    </div>
+
+    <script>
+        // جستجوی برنامه‌ها بر اساس نام یا شماره
+        document.getElementById('searchInput').addEventListener('input', function () {
+            const searchTerm = this.value.toLowerCase();
+            const programItems = document.querySelectorAll('.program-item');
+
+            programItems.forEach(item => {
+                const programName = item.querySelector('.program-name').textContent.toLowerCase();
+                const programNumber = item.getAttribute('data-index');
+
+                // جستجو هم در نام برنامه و هم در شماره
+                const matchesName = programName.includes(searchTerm);
+                const matchesNumber = programNumber.includes(searchTerm);
+
+                item.style.display = (matchesName || matchesNumber) ? 'block' : 'none';
+            });
+        });
+
+        // حفظ مقدار جستجو هنگام ارسال فرم
+        document.querySelectorAll('.action-form').forEach(form => {
+            form.addEventListener('submit', function (e) {
+                const searchInput = document.getElementById('searchInput');
+                const hiddenSearchInput = document.createElement('input');
+                hiddenSearchInput.type = 'hidden';
+                hiddenSearchInput.name = 'search_term';
+                hiddenSearchInput.value = searchInput.value;
+                this.appendChild(hiddenSearchInput);
+            });
+        });
+
+        // بازگرداندن وضعیت سرچ بعد از بارگذاری صفحه
+        document.addEventListener('DOMContentLoaded', function () {
+            const searchTerm = "{{ search_term }}";
+            if (searchTerm) {
+                const searchInput = document.getElementById('searchInput');
+                searchInput.value = searchTerm;
+
+                // اعمال فیلتر بر اساس مقدار سرچ
+                const programItems = document.querySelectorAll('.program-item');
+                programItems.forEach(item => {
+                    const programName = item.querySelector('.program-name').textContent.toLowerCase();
+                    const programNumber = item.getAttribute('data-index');
+
+                    const matchesName = programName.includes(searchTerm.toLowerCase());
+                    const matchesNumber = programNumber.includes(searchTerm);
+
+                    item.style.display = (matchesName || matchesNumber) ? 'block' : 'none';
+                });
+            }
+        });
+
+        // افکت 3D برای کارت‌ها
+        document.querySelectorAll('.program-item').forEach(item => {
+            item.addEventListener('mousemove', (e) => {
+                const rect = item.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateY = (x - centerX) / 25;
+                const rotateX = (centerY - y) / 25;
+
+                item.style.transform = `translateY(-5px) rotateY(${rotateY}deg) rotateX(${rotateX}deg)`;
+            });
+
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = 'translateY(-5px) rotateY(0) rotateX(0)';
+            });
+        });
+    </script>
+</body>
+
+</html>

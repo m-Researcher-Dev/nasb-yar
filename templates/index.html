@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سیستم مدیریت نصب برنامه‌ها</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --accent-light: #00ffaa;
+            --dark: #1a1a2e;
+            --darker: #16213e;
+            --light: #f8f9fa;
+            --text: #e2e2e2;
+            --text-secondary: #b8b8b8;
+            --success: #00ff9d;
+            --error: #ff5555;
+            --card-bg: rgba(35, 35, 50, 0.6);
+            --border-radius: 16px;
+            --transition: all 0.4s ease;
+            --box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(80, 80, 100, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazir', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a, #0d1b2a);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(0, 100, 148, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(0, 200, 150, 0.15) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .decoration {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.15;
+            z-index: -1;
+            animation: float 12s infinite ease-in-out;
+        }
+
+        .dec-1 {
+            background: var(--accent);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .dec-2 {
+            background: var(--accent-light);
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            25% {
+                transform: translate(20px, 20px);
+            }
+
+            50% {
+                transform: translate(-15px, 15px);
+            }
+
+            75% {
+                transform: translate(10px, -10px);
+            }
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3rem;
+            padding: 2rem;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 1rem;
+            width: 100%;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, var(--accent), var(--accent-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            padding: 0 1rem;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .box-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .box-link {
+            text-decoration: none;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .box {
+            width: 280px;
+            height: 280px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: var(--border-radius);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(100, 100, 120, 0.3);
+            box-shadow: var(--box-shadow);
+            padding: 2rem;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .box:nth-child(2) {
+            animation-delay: 1.5s;
+        }
+
+        .box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+
+        .box:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7),
+                0 0 30px rgba(0, 255, 200, 0.3);
+        }
+
+        .box:hover::before {
+            transform: scaleX(1);
+        }
+
+        .box:hover .icon {
+            transform: scale(1.2) translateY(-10px);
+            text-shadow: 0 0 20px rgba(0, 255, 200, 0.5);
+        }
+
+        .box:hover .box-title {
+            color: var(--accent-light);
+        }
+
+        .icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+            color: var(--accent-light);
+        }
+
+        .box-title {
+            font-size: 1.6rem;
+            color: var(--text);
+            margin-bottom: 1rem;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .box-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        .box:hover .box-desc {
+            color: var(--text);
+        }
+
+        .glow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: radial-gradient(circle at center, rgba(0, 255, 200, 0.1), transparent 60%);
+            opacity: 0;
+            transition: var(--transition);
+            pointer-events: none;
+            border-radius: var(--border-radius);
+        }
+
+        .box:hover .glow {
+            opacity: 1;
+        }
+
+        .footer {
+            margin-top: 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .footer i {
+            color: var(--error);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+                gap: 2rem;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .box {
+                width: 260px;
+                height: 260px;
+            }
+
+            .box-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .box {
+                width: 240px;
+                height: 240px;
+                padding: 1.5rem;
+            }
+
+            .icon {
+                font-size: 3.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .box-title {
+                font-size: 1.4rem;
+            }
+
+            .box-desc {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="decoration dec-1"></div>
+    <div class="decoration dec-2"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-boxes"></i> سیستم مدیریت نصب برنامه‌ها</h1>
+            <p>به سیستم مدیریت نصب و حذف برنامه‌ها خوش آمدید. لطفاً یکی از گزینه‌های زیر را انتخاب کنید:</p>
+            
+        </div>
+
+        <div class="box-container">
+            <a class="box-link" href="{{url_for('download_choice')}}" target="_blank">
+                <div class="box">
+                    <div class="icon"><i class="fas fa-download"></i></div>
+                    <div class="box-title">نصب برنامه جدید</div>
+                    <div class="box-desc">نصب برنامه‌های جدید با تنظیمات سفارشی و انتخاب نسخه مورد نظر</div>
+                    <div class="glow"></div>
+                </div>
+            </a>
+
+            <a class="box-link" href="{{url_for('app_installed')}}" target="_blank">
+                <div class="box">
+                    <div class="icon"><i class="fas fa-list"></i></div>
+                    <div class="box-title">برنامه‌های نصب شده</div>
+                    <div class="box-desc">مشاهده و مدیریت برنامه‌های نصب شده روی سیستم شما</div>
+                    <div class="glow"></div>
+                </div>
+            </a>
+        </div>
+
+
+    </div>
+
+    <script>
+        // افزودن افکت‌های تعاملی 3D
+        document.querySelectorAll('.box').forEach(box => {
+            box.addEventListener('mousemove', (e) => {
+                const rect = box.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateY = (x - centerX) / 25;
+                const rotateX = (centerY - y) / 25;
+
+                box.style.transform = `translateY(-15px) rotateY(${rotateY}deg) rotateX(${rotateX}deg)`;
+            });
+
+            box.addEventListener('mouseleave', () => {
+                box.style.transform = 'translateY(-15px) rotateY(0) rotateX(0)';
+            });
+        });
+
+        // افکت تایپ برای عنوان
+        const title = document.querySelector('.header h1');
+        const text = title.textContent;
+        title.textContent = '';
+
+        let i = 0;
+        const typingEffect = setInterval(() => {
+            if (i < text.length) {
+                title.textContent += text.charAt(i);
+                i++;
+            } else {
+                clearInterval(typingEffect);
+            }
+        }, 100);
+    </script>
+</body>
+
+</html>
