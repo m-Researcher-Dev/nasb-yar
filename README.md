@@ -14,7 +14,7 @@
 - **Drastic time reduction:** Cuts installation time for 10 apps from ~45 minutes to ~5 minutes (88.7% reduction).
 - **Advanced download manager:** Multi-threaded downloading for chunked files.
 - **Smart extraction:** Supports multi-volume archives and auto-applies standard passwords.
-- **AI Integration:** Uses OpenAI-compatible APIs for generating and executing custom scripts (e.g., managing helper or crack files if present in the package).
+- **AI Integration:** Uses an OpenAI-compatible API for app identification and explanations (API key supplied through environment variables).
 - **Hardware detection:** Reads system specs and installed versions via Windows Registry (`winreg`) to select the most compatible version.
 - **Format support:** EXE, MSI, ZIP, 7z, RAR.
 - **Web UI:** Simple interface to manage installed apps and uninstall them.
@@ -31,12 +31,23 @@
 - Currently supports ~80% of single-file apps (cannot distinguish similar names like Notepad vs. Notepad++).
 - Windows only.
 
-**🚀 How to Run:**
+**🚀 How to Run (from source):**
 ```bash
 pip install -r requirements.txt
+set NASBYAR_AI_API_KEY=your-api-key                 # or OPENAI_API_KEY
+set NASBYAR_AI_BASE_URL=https://api.gapgpt.app/v1   # optional
+set NASBYAR_ARCHIVE_PASSWORDS=pass1,pass2           # optional, protected archives
 python app.py
 ```
-Or run `nasbyar.exe` directly.
+The Windows launcher `run1.py` bootstraps the required Python/Chrome runtime and starts `app.py`.
+RAR extraction uses WinRAR/UnRAR already installed on the system (`UnRAR.exe` is not bundled in this repository).
+
+**📁 Repository layout:**
+- `app.py` — Flask routes and installation workflow
+- `run1.py` — Windows launcher / runtime bootstrap
+- `utils/` — download, extraction, installer automation, registry and AI helpers
+- `templates/`, `static/` — web UI
+- `requirements.txt` — Python dependencies
 
 ---
 
@@ -48,7 +59,7 @@ Or run `nasbyar.exe` directly.
 - **کاهش چشمگیر زمان نصب:** نصب ۱۰ نرم‌افزار را از حدود ۴۵ دقیقه به حدود ۵ دقیقه کاهش می‌دهد (کاهش ۸۸.۷ درصدی).
 - **مدیریت دانلود پیشرفته:** استفاده از دانلود همزمان برای فایل‌های پارت‌بندی شده با تقسیم به بخش‌های متعدد (Chunk) و اتصال مجدد آن‌ها برای افزایش سرعت.
 - **استخراج هوشمند:** پشتیبانی از آرشیوهای چندپارته (Multi-volume) و اعمال خودکار رمزهای عبور استاندارد.
-- **یکپارچه‌سازی با هوش مصنوعی:** استفاده از APIهای سازگار با OpenAI برای دریافت و اجرای کدهای اختصاصی جهت مدیریت فایل‌های کمکی و کرک (در صورت وجود در پکیج).
+- **یکپارچه‌سازی با هوش مصنوعی:** استفاده از API سازگار با OpenAI برای شناسایی برنامه و توضیح فایل‌ها (کلید API از طریق متغیرهای محیطی تأمین می‌شود).
 - **تشخیص سخت‌افزار:** خواندن مشخصات سیستم و نسخه‌های نصب‌شده از رجیستری ویندوز (`winreg`) برای انتخاب بهترین نسخه سازگار.
 - **پشتیبانی از فرمت‌های متنوع:** EXE, MSI, ZIP, 7z, RAR.
 - **رابط کاربری وب:** طراحی ساده و کاربرپسند با قابلیت‌های مدیریت نرم‌افزارهای نصب‌شده و حذف (Uninstall).
@@ -65,12 +76,23 @@ Or run `nasbyar.exe` directly.
 - برنامه در حال حاضر توانایی نصب خودکار حدود **۸۰٪** از نرم‌افزارهای تک‌فایله را دارد (به دلیل عدم امکان تشخیص تفاوت بین نام‌های مشابه مانند Notepad و Notepad++).
 - فقط برای سیستم‌عامل ویندوز توسعه یافته است.
 
-**🚀 نحوه اجرا:**
+**🚀 نحوه اجرا (از سورس):**
 ```bash
 pip install -r requirements.txt
+set NASBYAR_AI_API_KEY=your-api-key                 # یا OPENAI_API_KEY
+set NASBYAR_AI_BASE_URL=https://api.gapgpt.app/v1   # اختیاری
+set NASBYAR_ARCHIVE_PASSWORDS=pass1,pass2           # اختیاری، برای آرشیوهای رمزدار
 python app.py
 ```
-یا اجرای مستقیم فایل `nasbyar.exe`.
+لانچر ویندوزی `run1.py` پیش‌نیازهای پایتون و کروم را نصب و `app.py` را اجرا می‌کند.
+برای استخراج RAR، WinRAR/UnRAR باید روی سیستم نصب باشد (فایل `UnRAR.exe` در این مخزن قرار ندارد).
+
+**📁 ساختار مخزن:**
+- `app.py` — مسیرهای Flask و جریان نصب
+- `run1.py` — لانچر ویندوز و نصب پیش‌نیازها
+- `utils/` — ماژول‌های دانلود، استخراج، نصب خودکار، رجیستری و هوش مصنوعی
+- `templates/`، `static/` — رابط کاربری وب
+- `requirements.txt` — وابستگی‌های پایتون
 
 ---
 ### 📢 Notice / اطلاعیه
