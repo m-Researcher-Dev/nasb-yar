@@ -95,3 +95,10 @@ python app.py
 *From an award-winning installer to a smarter software platform.*
 
 </div>
+
+
+---
+
+## License
+
+No open-source license is currently provided in this repository. Please contact the author before reusing, modifying, or redistributing the project.
