@@ -1,103 +1,97 @@
-# Nasb-Yar — Smart Windows Software Installer
-# نصب‌یار — نصب‌کننده هوشمند نرم‌افزار ویندوز
+<div align="center">
 
-🏆 **3rd Place Nationally — Young Khwarizmi Festival 1404 (Computer Science)**
+<img src="assets/nasbyar-banner.svg" alt="Nasb-Yar to DORJ project banner" width="100%">
+
+# Nasb-Yar / نصب‌یار
+
+**The award-winning predecessor in the DORJ product journey.**
+
+🏆 **3rd Place Nationally — Young Khwarizmi Festival 1404 (Computer Science)**  
 🏆 **رتبه سوم کشوری — جشنواره جوان خوارزمی ۱۴۰۴ (گروه کامپیوتر)**
 
+[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org/)
+[![Windows](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://www.microsoft.com/windows)
+[![AI](https://img.shields.io/badge/AI-OpenAI--compatible%20API-412991?style=for-the-badge&logo=openai&logoColor=white)](https://platform.openai.com/)
+
+</div>
+
 ---
 
-### 🇬🇧 English Description
+## 🇬🇧 Project Story
 
-**Nasb-Yar** is a desktop application with a web-based UI (Flask) that fully automates the software lifecycle on Windows. By taking user needs in natural Persian language, it finds, downloads, extracts, and silently installs software without user intervention. The output is a standalone `EXE` file requiring no Python installation.
+**Nasb-Yar** is the original Windows software installer that received the national third-place award at the Young Khwarizmi Festival 1404 in Computer Science.
 
-**✨ Key Features:**
-- **Drastic time reduction:** Cuts installation time for 10 apps from ~45 minutes to ~5 minutes (88.7% reduction).
-- **Advanced download manager:** Multi-threaded downloading for chunked files.
-- **Smart extraction:** Supports multi-volume archives and auto-applies standard passwords.
-- **AI Integration:** Uses an OpenAI-compatible API for app identification and explanations (API key supplied through environment variables).
-- **Hardware detection:** Reads system specs and installed versions via Windows Registry (`winreg`) to select the most compatible version.
-- **Format support:** EXE, MSI, ZIP, 7z, RAR.
-- **Web UI:** Simple interface to manage installed apps and uninstall them.
+It explored a natural-language workflow for discovering, downloading, extracting, and installing Windows applications. Its ideas and product direction later evolved into **DORJ**.
 
-**🛠 Tech Stack:**
-- **Language & Framework:** Python, Flask
-- **Automation:** Selenium, webdriver-manager, PyAutoGUI, pywinauto
-- **System Management:** psutil, pywin32, pefile, py-cpuinfo, winreg
-- **Compression:** py7zr, rarfile
-- **AI & Translation:** OpenAI-compatible API, translate, Unidecode
-- **Web Scraping:** requests, beautifulsoup4, ddgs
+> **Nasb-Yar and DORJ are one product journey, not two unrelated products.** This repository preserves the earlier award-winning generation; DORJ is the next-generation client-server platform.
 
-**⚠️ Limitations:**
-- Currently supports ~80% of single-file apps (cannot distinguish similar names like Notepad vs. Notepad++).
-- Windows only.
+### Key capabilities in this generation
 
-**🚀 How to Run (from source):**
-```bash
+- Natural-language application requests
+- Windows software discovery and download workflow
+- Installer and archive handling (EXE, MSI, ZIP, 7z, RAR)
+- Hardware and installed-version inspection through Windows APIs and Registry
+- Browser automation and web-based UI
+- OpenAI-compatible API integration for application identification and explanations
+- Windows launcher for runtime bootstrap
+
+### Technology
+
+Python · Flask · Selenium · PyAutoGUI · pywinauto · Windows Registry · OpenAI-compatible APIs
+
+### Run from source
+
+```powershell
+git clone https://github.com/m-Researcher-Dev/nasb-yar.git
+cd nasb-yar
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
-set NASBYAR_AI_API_KEY=your-api-key                 # or OPENAI_API_KEY
-set NASBYAR_AI_BASE_URL=https://api.gapgpt.app/v1   # optional
-set NASBYAR_ARCHIVE_PASSWORDS=pass1,pass2           # optional, protected archives
+$env:NASBYAR_AI_API_KEY="your-api-key"
 python app.py
 ```
-The Windows launcher `run1.py` bootstraps the required Python/Chrome runtime and starts `app.py`.
-RAR extraction uses WinRAR/UnRAR already installed on the system (`UnRAR.exe` is not bundled in this repository).
 
-**📁 Repository layout:**
-- `app.py` — Flask routes and installation workflow
-- `run1.py` — Windows launcher / runtime bootstrap
-- `utils/` — download, extraction, installer automation, registry and AI helpers
-- `templates/`, `static/` — web UI
-- `requirements.txt` — Python dependencies
+Optional provider settings can be supplied through environment variables:
+
+- `NASBYAR_AI_BASE_URL`
+- `NASBYAR_ARCHIVE_PASSWORDS`
+
+Never commit real API keys, passwords, or private configuration.
+
+### Current relationship to DORJ
+
+The project has continued as **DORJ**, a more modular client-server Windows software distribution platform with a native C++ desktop client and a separate backend.
+
+[➡️ Explore DORJ — current public project showcase](https://github.com/m-Researcher-Dev/dorj-view)
 
 ---
 
-### 🇮🇷 توضیحات فارسی
+## 🇮🇷 داستان پروژه
 
-**نصب‌یار** یک اپلیکیشن دسکتاپ با رابط کاربری وب (Flask) است که فرآیند نصب نرم‌افزار در ویندوز را به صورت کاملاً خودکار و هوشمند انجام می‌دهد. این برنامه با دریافت نیاز کاربر به زبان فارسی، نرم‌افزار مناسب را پیدا کرده، دانلود می‌کند، استخراج می‌کند و بدون نیاز به دخالت کاربر (Silent Install) آن را نصب می‌کند. خروجی نهایی برنامه یک فایل مستقل `EXE` است که نیازی به نصب پایتون ندارد.
+**نصب‌یار** نسل اولیه محصولی است که رتبه سوم کشوری جشنواره جوان خوارزمی ۱۴۰۴ در گروه کامپیوتر را کسب کرد.
 
-**✨ ویژگی‌های کلیدی:**
-- **کاهش چشمگیر زمان نصب:** نصب ۱۰ نرم‌افزار را از حدود ۴۵ دقیقه به حدود ۵ دقیقه کاهش می‌دهد (کاهش ۸۸.۷ درصدی).
-- **مدیریت دانلود پیشرفته:** استفاده از دانلود همزمان برای فایل‌های پارت‌بندی شده با تقسیم به بخش‌های متعدد (Chunk) و اتصال مجدد آن‌ها برای افزایش سرعت.
-- **استخراج هوشمند:** پشتیبانی از آرشیوهای چندپارته (Multi-volume) و اعمال خودکار رمزهای عبور استاندارد.
-- **یکپارچه‌سازی با هوش مصنوعی:** استفاده از API سازگار با OpenAI برای شناسایی برنامه و توضیح فایل‌ها (کلید API از طریق متغیرهای محیطی تأمین می‌شود).
-- **تشخیص سخت‌افزار:** خواندن مشخصات سیستم و نسخه‌های نصب‌شده از رجیستری ویندوز (`winreg`) برای انتخاب بهترین نسخه سازگار.
-- **پشتیبانی از فرمت‌های متنوع:** EXE, MSI, ZIP, 7z, RAR.
-- **رابط کاربری وب:** طراحی ساده و کاربرپسند با قابلیت‌های مدیریت نرم‌افزارهای نصب‌شده و حذف (Uninstall).
+این نسخه با هدف ساده‌سازی فرایند پیدا کردن، دانلود، استخراج و نصب نرم‌افزارهای ویندوز توسعه یافت و امکان دریافت درخواست به زبان طبیعی، بررسی مشخصات سیستم و استفاده از APIهای سازگار با OpenAI را فراهم می‌کرد.
 
-**🛠 تکنولوژی‌ها:**
-- **زبان و فریمورک:** Python, Flask
-- **اتوماسیون:** Selenium, webdriver-manager, PyAutoGUI, pywinauto
-- **مدیریت سیستم:** psutil, pywin32, pefile, py-cpuinfo, winreg
-- **فشرده‌سازی:** py7zr, rarfile
-- **هوش مصنوعی و ترجمه:** OpenAI-compatible API, translate, Unidecode
-- **وب اسکرپینگ:** requests, beautifulsoup4, ddgs
+ایده و مسیر توسعه نصب‌یار بعداً به **دورج (DORJ)** تکامل پیدا کرد. بنابراین نصب‌یار و دورج دو محصول بی‌ارتباط نیستند؛ این مخزن نسل اولیه و برنده جایزه را نگه می‌دارد و مخزن دورج، نسل بعدی محصول را معرفی می‌کند.
 
-**⚠️ محدودیت‌ها:**
-- برنامه در حال حاضر توانایی نصب خودکار حدود **۸۰٪** از نرم‌افزارهای تک‌فایله را دارد (به دلیل عدم امکان تشخیص تفاوت بین نام‌های مشابه مانند Notepad و Notepad++).
-- فقط برای سیستم‌عامل ویندوز توسعه یافته است.
+### راه‌اندازی
 
-**🚀 نحوه اجرا (از سورس):**
-```bash
+```powershell
+git clone https://github.com/m-Researcher-Dev/nasb-yar.git
+cd nasb-yar
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
-set NASBYAR_AI_API_KEY=your-api-key                 # یا OPENAI_API_KEY
-set NASBYAR_AI_BASE_URL=https://api.gapgpt.app/v1   # اختیاری
-set NASBYAR_ARCHIVE_PASSWORDS=pass1,pass2           # اختیاری، برای آرشیوهای رمزدار
+$env:NASBYAR_AI_API_KEY="your-api-key"
 python app.py
 ```
-لانچر ویندوزی `run1.py` پیش‌نیازهای پایتون و کروم را نصب و `app.py` را اجرا می‌کند.
-برای استخراج RAR، WinRAR/UnRAR باید روی سیستم نصب باشد (فایل `UnRAR.exe` در این مخزن قرار ندارد).
 
-**📁 ساختار مخزن:**
-- `app.py` — مسیرهای Flask و جریان نصب
-- `run1.py` — لانچر ویندوز و نصب پیش‌نیازها
-- `utils/` — ماژول‌های دانلود، استخراج، نصب خودکار، رجیستری و هوش مصنوعی
-- `templates/`، `static/` — رابط کاربری وب
-- `requirements.txt` — وابستگی‌های پایتون
+برای مشاهده مسیر فعلی محصول به [معرفی عمومی دورج](https://github.com/m-Researcher-Dev/dorj-view) مراجعه کنید.
 
 ---
-### 📢 Notice / اطلاعیه
-*This project has been renamed.*
-**This project will be developed under the name «[Dorj](https://github.com/m-Researcher-Dev/dorj-view)» from now on.**
 
+<div align="center">
 
-**این پروژه تغییر نام داده است. این پروژه از این پس با نام «دورج ([Dorj](https://github.com/m-Researcher-Dev/dorj-view))» توسعه داده می‌شود.**
+*From an award-winning installer to a smarter software platform.*
+
+</div>
